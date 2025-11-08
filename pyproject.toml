@@ -1,0 +1,77 @@
+[tool.poetry]
+name = "copy-to-clipboard"
+version = "0.1.0"
+description = "Copy files to system clipboard for pasting in file managers and GUIs"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+license = "MIT"
+packages = [{include = "copy_to_clipboard", from = "src"}]
+repository = "https://github.com/yourusername/copy-to-clipboard"
+keywords = ["clipboard", "cli", "file-manager", "xclip", "x11"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Operating System",
+    "Topic :: Utilities",
+]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+
+[tool.poetry.scripts]
+copy-to-clipboard = "copy_to_clipboard.cli:main"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.0"
+pytest-cov = "^4.0"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.0"
+ruff = "^0.1"
+mypy = "^1.0"
+pyright = "^1.1"
+python-lsp-server = "^1.7"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=src/copy_to_clipboard --cov-report=term-missing"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "PIE", "RET", "SIM", "TRY", "RUF"]
+ignore = ["E501", "TRY003"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+no_implicit_optional = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unused_configs = true
+warn_no_return = true
+
+[tool.pyright]
+include = ["src"]
+exclude = ["**/__pycache__", "tests"]
+typeCheckingMode = "strict"
